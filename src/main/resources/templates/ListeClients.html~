@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+layout:decorate="layout1">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="container mt-5" layout:fragment="content">
+<div class="card mt-2">
+<div class="card-body">
+<form method="get" th:action="@{/user/index}">
+    <label>Nom</label>
+    <input type="text" name="keyword" th:value="${keyword}">
+    <button class="btn btn-primary" type="submit">Chercher</button>
+    <a class="btn btn-warning" th:href="@{/admin/nouveauClient}">Nouveau Client</a>
+
+</form>
+    </div>
+</div>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Id</th>
+            <th>NOM</th>
+            <th>AGE</th>
+            <th sec:authorize="hasRole('ADMIN')">actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c: ${clients}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.nom}"></td>
+            <td th:text="${c.age}"></td>
+            <td sec:authorize="hasRole('ADMIN')">
+                <a class="btn btn-danger" th:href="@{/admin/delete(id=${c.id})}"
+                onclick="return confirm('Etes-vous sûr ?')">Supprimer</a>
+                <a class="btn btn-success" th:href="@{/admin/edit(id=${c.id})}">Modifier</a>
+
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
